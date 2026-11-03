@@ -100,6 +100,10 @@ GNU General Public License for more details.
 
 == Changelog ==
 
+Version 2.0.3 (2026-10-08)
+-------------------------
+- Fixed the appearance of the `.show-password-input` element in the WooCommerce login form (thanks, hoanguyenn2015).
+
 Version 2.0.2 (2026-09-10)
 -------------------------
 - Removed the `sullivan_woo_catalog_orderby_arguments()` function, changing the WooCommerce orderby select to the Woo defaults and fixing a notice for _load_textdomain_just_in_time.

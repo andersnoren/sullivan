@@ -2,7 +2,7 @@
 
 	Theme Name: Sullivan
     Text Domain: sullivan
-	Version: 2.0.2
+	Version: 2.0.3
 	Description: Sullivan is a WordPress theme built with WooCommerce powered stores in mind, but it works just as well for regular business websites or blogs. It features a beautiful design with custom styling for all WooCommerce pages and features, Block Editor support, a search field displaying instant results, dropdown modals for both My Account and the basket in the header, full-width slideshows the blog and the store page, a slideshow for posts set to the gallery post format, custom widgets, social menus, and much more. Note: In order to get the slideshow functionality, you also need to install the Sullivan Compatibility Plugin, available on the WordPress.org plugin directory. Demo: https://andersnoren.se/themes/sullivan/
 	Tags: two-columns, right-sidebar, custom-menu, custom-logo, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, e-commerce, block-styles, wide-blocks
 	Author: Anders Norén
@@ -731,6 +731,48 @@ img {
 .account-modal .login-registration-form-links .sep {
 	color: #767676;
 	margin: 0 7px 0 5px;
+}
+
+/* Show Password */
+
+.woocommerce form .password-input,
+.woocommerce-page form .password-input {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	position: relative;
+}
+
+.woocommerce form .password-input input[type=password],
+.woocommerce-page form .password-input input[type=password] {
+	padding-right: 2.5rem;
+}
+
+.woocommerce form .show-password-input,
+.woocommerce-page form .show-password-input {
+	background: none;
+	color: inherit;
+	cursor: pointer;
+	min-width: 0;
+	padding: 0;
+	position: absolute;
+		right: 1rem;
+		top: 50%;
+	transform: translateY(-50%);
+}
+
+.woocommerce form .show-password-input::after,
+.woocommerce-page form .show-password-input::after {
+	-webkit-font-smoothing: antialiased;
+	content: "\f06e";
+	font-family: 'Font Awesome 5';
+	font-variant: normal;
+	font-weight: 400;
+	line-height: 1;
+	margin-left: 0.618em;
+	speak: never;
+	text-decoration: none;
+	text-transform: none;
 }
 
 /* LOGGED IN */
