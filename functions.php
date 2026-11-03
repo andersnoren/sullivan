@@ -183,7 +183,7 @@ if ( ! function_exists( 'sullivan_enqueue_scripts' ) ) :
 
 		$theme_version = wp_get_theme( 'Sullivan' )->get( 'Version' );
 
-		wp_register_script( 'flexslider', get_template_directory_uri() . '/assets/js/jquery.flexslider.min.js', '2.7.2', true );
+		wp_register_script( 'flexslider', get_template_directory_uri() . '/assets/js/jquery.flexslider.js', array( 'jquery' ), $theme_version, true );
 		wp_enqueue_script( 'sullivan_global', get_template_directory_uri() . '/assets/js/global.js', array( 'jquery', 'flexslider' ), $theme_version, true );
 
 		if ( ( ! is_admin() ) && is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
@@ -989,7 +989,7 @@ if ( ! class_exists( 'Sullivan_Walker_With_Sub_Toggles' ) ) :
 
 			// Add a sub-nav-toggle if there are children and close the wrapper
 			if ( in_array( 'menu-item-has-children', $item->classes ) ) {
-				$item_output .= '<div class="sub-nav-toggle"></div></div>';
+				$item_output .= '<button type="button" class="sub-nav-toggle" aria-expanded="false"><span class="screen-reader-text">' . esc_html__( 'Show sub menu', 'sullivan' ) . '</span></button></div>';
 			}
 
 			/**
@@ -1467,11 +1467,16 @@ endif;
 if ( ! function_exists( 'sullivan_block_editor_styles' ) ) :
 	function sullivan_block_editor_styles() {
 
+		// Only load in the editor. Hooked to enqueue_block_assets so the styles reach the iframed editor canvas.
+		if ( ! is_admin() ) {
+			return;
+		}
+
 		$theme_version = wp_get_theme( 'Sullivan' )->get( 'Version' );
 
 		wp_register_style( 'sullivan-block-editor-styles-font', get_theme_file_uri( '/assets/css/fonts.css' ) );
 		wp_enqueue_style( 'sullivan-block-editor-styles', get_theme_file_uri( '/assets/css/sullivan-block-editor-style.css' ), array( 'sullivan-block-editor-styles-font' ), $theme_version, 'all' );
 
 	}
-	add_action( 'enqueue_block_editor_assets', 'sullivan_block_editor_styles', 1 );
+	add_action( 'enqueue_block_assets', 'sullivan_block_editor_styles', 1 );
 endif;

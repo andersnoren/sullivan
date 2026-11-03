@@ -8,6 +8,13 @@ License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires PHP: 5.4
 
+A theme built for WooCommerce powered stores, that works just as well for business websites and blogs.
+
+
+== Description ==
+
+Sullivan is a WordPress theme built with WooCommerce powered stores in mind, but it works just as well for regular business websites or blogs. It features a beautiful design with custom styling for all WooCommerce pages and features, Block Editor support, a search field displaying instant results, dropdown modals for both My Account and the basket in the header, full-width slideshows the blog and the store page, a slideshow for posts set to the gallery post format, custom widgets, social menus, and much more. Note: In order to get the slideshow functionality, you also need to install the Sullivan Compatibility Plugin, available on the WordPress.org plugin directory. Demo: https://sullivan.andersnoren.se
+
 
 == Installation ==
 
@@ -54,9 +61,9 @@ Source: https://fonts.google.com/specimen/Archivo
 
 Newsreader font
 License: SIL Open Font License, 1.1, https://opensource.org/licenses/OFL-1.1
-Source: https://software.sil.org/charis/
+Source: https://fonts.google.com/specimen/Newsreader
 
-Images in screenshot.png from Pexels
+Images in screenshot.jpg from Pexels
 License: Creative Commons Zero (CC0), https://creativecommons.org/publicdomain/zero/1.0/
 Source: https://www.pexels.com/
 - Slideshow image: https://www.pexels.com/photo/boutique-clothes-clothing-indoors-264554/
@@ -82,9 +89,18 @@ License: MIT License, https://opensource.org/licenses/MIT
 Source: http://ionicons.com/
 
 
+== Frequently Asked Questions ==
+
+= Where can I get support? =
+Post your question in the Sullivan support forum on WordPress.org: https://wordpress.org/support/theme/sullivan/
+
+= Where can I request a feature or report a bug? =
+Open an issue in the Sullivan GitHub repository: https://github.com/andersnoren/sullivan
+
+
 == Copyright ==
 
-Sullivan WordPress Theme, (C) 2018 Anders Norén.
+Sullivan WordPress Theme, (C) 2018-2026 Anders Norén.
 Sullivan is distributed under the terms of the GNU GPL.
 
 This program is free software: you can redistribute it and/or modify
@@ -99,6 +115,20 @@ GNU General Public License for more details.
 
 
 == Changelog ==
+
+Version 2.0.4 (2026-11-03)
+-------------------------
+- Made the mobile menu toggle and the sub menu toggles in the mobile menu buttons, so they can be reached and used with a keyboard.
+- Restored visible focus styles for links, form fields and buttons, which were hidden with outline: none.
+- Made dropdown menus in the desktop navigation open when a link in them has keyboard focus.
+- Switched to the variable version of Archivo, which replaces six font files with two.
+- Switched from jquery.flexslider.min.js to the updated jquery.flexslider.js, fixed its script registration (which passed the version number in place of the dependencies), and removed jquery.flexslider.min.js.
+- Replaced deprecated jQuery methods (.resize(), .scroll(), .click(), .blur(), .bind(), .unbind(), .delegate(), .hover() and .focus()) with .on() and .off().
+- Fixed the block editor styles not loading in the iframed editor.
+- Updated the demo URL.
+- Added the Requires at least header to style.css.
+- Added Description, FAQ and Upgrade Notice sections to the readme, and fixed the source link for Newsreader.
+- Removed .DS_Store files from the theme files.
 
 Version 2.0.3 (2026-10-08)
 -------------------------
@@ -309,3 +339,9 @@ Version 1.01 (2018-01-22)
 
 Version 1.00 (2018-01-20)
 -------------------------
+
+
+== Upgrade Notice ==
+
+= 2.0.4 =
+Makes the mobile menu keyboard accessible, and fixes the block editor styles in the iframed editor.

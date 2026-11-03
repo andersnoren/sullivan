@@ -2,14 +2,15 @@
 
 	Theme Name: Sullivan
     Text Domain: sullivan
-	Version: 2.0.3
-	Description: Sullivan is a WordPress theme built with WooCommerce powered stores in mind, but it works just as well for regular business websites or blogs. It features a beautiful design with custom styling for all WooCommerce pages and features, Block Editor support, a search field displaying instant results, dropdown modals for both My Account and the basket in the header, full-width slideshows the blog and the store page, a slideshow for posts set to the gallery post format, custom widgets, social menus, and much more. Note: In order to get the slideshow functionality, you also need to install the Sullivan Compatibility Plugin, available on the WordPress.org plugin directory. Demo: https://andersnoren.se/themes/sullivan/
+	Version: 2.0.4
+	Description: Sullivan is a WordPress theme built with WooCommerce powered stores in mind, but it works just as well for regular business websites or blogs. It features a beautiful design with custom styling for all WooCommerce pages and features, Block Editor support, a search field displaying instant results, dropdown modals for both My Account and the basket in the header, full-width slideshows the blog and the store page, a slideshow for posts set to the gallery post format, custom widgets, social menus, and much more. Note: In order to get the slideshow functionality, you also need to install the Sullivan Compatibility Plugin, available on the WordPress.org plugin directory. Demo: https://sullivan.andersnoren.se
 	Tags: two-columns, right-sidebar, custom-menu, custom-logo, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, e-commerce, block-styles, wide-blocks
 	Author: Anders Norén
 	Author URI: https://andersnoren.se
 	License: GNU General Public License version 2.0
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 	Theme URI: https://andersnoren.se/teman/sullivan-wordpress-theme/
+	Requires at least: 4.5
 	Tested up to: 7.1
 	Requires PHP: 5.4
 	
@@ -67,8 +68,6 @@ ol, ul { list-style:none; }
 
 blockquote:before, 
 blockquote:after { content:""; }
-
-a { outline:none; }
 
 input[type="search"]::-webkit-search-decoration,
 input[type="search"]::-webkit-search-cancel-button,
@@ -1002,7 +1001,8 @@ img {
 	top: calc( 50% - 6px );
 }
 
-.site-nav ul li.menu-item-has-children:hover > a:after {
+.site-nav ul li.menu-item-has-children:hover > a:after,
+.site-nav ul li.menu-item-has-children:focus-within > a:after {
 	transform: rotate( -90deg ) translateY( 2px );
 }
 
@@ -1016,7 +1016,8 @@ img {
 	width: 2px;
 }
 
-.site-nav li:hover > ul {
+.site-nav li:hover > ul,
+.site-nav li:focus-within > ul {
 	left: 25px;
 	opacity: 1;
 	transform: translateY( 0 );
@@ -1052,7 +1053,8 @@ img {
 	left: -5px;
 }
 
-.site-nav ul li:hover > ul {
+.site-nav ul li:hover > ul,
+.site-nav ul li:focus-within > ul {
 	left: calc( 100% + 12px );
 	top: -10px;
 }
@@ -2349,16 +2351,6 @@ textarea {
 	height: 200px;
 }
 
-textarea:focus,
-input[type="email"]:focus,
-input[type="password"]:focus,
-input[type="search"]:focus,
-input[type="tel"]:focus,
-input[type="text"]:focus,
-input[type="url"]:focus {
-	outline: none;
-}
-
 select {
 	background: #fff url( ./assets/svg/chevron-down-black.svg ) no-repeat;
 	background-position: calc( 100% - 14px ) center;
@@ -2405,6 +2397,15 @@ input[type="submit"]:hover {
 	cursor: pointer;
 	opacity: 0.75;
 	text-decoration: none;
+}
+
+button:focus-visible,
+.button:focus-visible,
+.faux-button:focus-visible,
+input[type="button"]:focus-visible,
+input[type="submit"]:focus-visible {
+	outline: 2px solid #111;
+	outline-offset: 2px;
 }
 
 button:disabled,
@@ -3306,7 +3307,7 @@ ul.page-numbers .next { right: 0; }
 .social-icons a[href*="wordpress.org"]::before,
 .social-icons a[href*="wordpress.com"]::before { content: '\f411'; font-family: 'Font Awesome 5 Brands'; }
 .social-icons a[href*="youtube.com"]::before { content: '\f167'; font-family: 'Font Awesome 5 Brands'; }
-.social-icons a[href*="unsplash.com"]::before { content: '\f030'; font-family: 'Font Awesome 5'; }
+.social-icons a[href*="unsplash."]::before { content: '\f030'; font-family: 'Font Awesome 5'; }
 .social-icons a[href*="xing"]::before { content: '\f168'; font-family: 'Font Awesome 5 Brands'; }
 
 
@@ -3579,14 +3580,30 @@ ul.page-numbers .next { right: 0; }
 	/* NAVIGATION TOGGLE */
 
 	.nav-toggle {
+		background: none;
+		border-radius: 0;
 		cursor: pointer;
 		display: block;
+		min-width: 0;
+		padding: 0;
 		position: absolute;
 			bottom: 0;
 			left: 0;
 			top: 0;
 		width: calc( 10% + 24px );
 		z-index: 1001;
+	}
+
+	.nav-toggle:hover {
+		opacity: 1;
+	}
+
+	.nav-toggle:focus-visible {
+		outline-offset: -4px;
+	}
+
+	.nav-toggle.active:focus-visible {
+		outline-color: #fff;
 	}
 
 	.nav-toggle .bar {
@@ -3802,12 +3819,20 @@ ul.page-numbers .next { right: 0; }
 	}
 
 	.menu-toggle-wrapper .sub-nav-toggle {
+		background: none;
+		border-radius: 0;
 		cursor: s-resize;
+		min-width: 0;
+		padding: 0;
 		position: absolute;
 			bottom: 0;
 			right: 0;
 			top: 0;
 		width: 54px;
+	}
+
+	.menu-toggle-wrapper .sub-nav-toggle:hover {
+		opacity: 1;
 	}
 
 	.menu-toggle-wrapper .sub-nav-toggle:before {

@@ -46,10 +46,6 @@
     text-align: center;
 }
 
-.quantity input:focus {
-    outline: 0;
-}
-
 .quantity-nav {
     border-left: 1px solid #e1e1e5;
     position: absolute;

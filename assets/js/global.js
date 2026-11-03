@@ -51,7 +51,7 @@ sullivan.mobileMenu = {
 	// Show the mobile menu
 	showMenu: function() {
 
-		$( '.nav-toggle' ).addClass( 'active' );
+		$( '.nav-toggle' ).addClass( 'active' ).attr( 'aria-expanded', 'true' );
 		$( '.mobile-menu-wrapper' ).addClass( 'visible' );
 		$( 'body' ).addClass( 'showing-mobile-menu lock-scroll' );
 
@@ -65,7 +65,7 @@ sullivan.mobileMenu = {
 
 	// Hide the mobile menu
 	hideMenu: function( pauseFlex = true ) {
-		$( '.nav-toggle' ).removeClass( 'active' );
+		$( '.nav-toggle' ).removeClass( 'active' ).attr( 'aria-expanded', 'false' );
 		$( '.mobile-menu-wrapper' ).removeClass( 'visible' );
 		$( 'body' ).removeClass( 'showing-mobile-menu lock-scroll' );
 
@@ -86,6 +86,7 @@ sullivan.mobileMenu = {
 		var $subMenu = $subNavToggle.parent( '.menu-toggle-wrapper' ).next( '.sub-menu' );
 
 		$subNavToggle.toggleClass( 'active' );
+		$subNavToggle.attr( 'aria-expanded', $subNavToggle.hasClass( 'active' ) ? 'true' : 'false' );
 		$subMenu.slideToggle( 400 );
 	},
 
@@ -99,7 +100,7 @@ sullivan.mobileMenu = {
 
 			// Loop through each ancestor of the item and show/activate the sub nav elements
 			$currentMenuItem.parents( 'li.current_page_ancestor' ).each( function(){
-				$( this ).children( '.menu-toggle-wrapper' ).children( '.sub-nav-toggle' ).addClass( 'active' );
+				$( this ).children( '.menu-toggle-wrapper' ).children( '.sub-nav-toggle' ).addClass( 'active' ).attr( 'aria-expanded', 'true' );
 				$( this ).children( '.sub-menu' ).show();
 			} );
 		}
@@ -212,7 +213,7 @@ sullivan.modals = {
 	init: function(){
 
 		// Search Modal
-		$( '#header-search-field' ).blur( function(){
+		$( '#header-search-field' ).on( 'blur', function(){
 
 			if ( ! $( this ).val() ) {
 
@@ -377,7 +378,7 @@ sullivan.heroSlider = {
 				},
 			} );
 
-			$( window ).bind( 'resize', function() {
+			$( window ).on( 'resize', function() {
 				setTimeout( function(){
 					var slider = $slider.data( 'flexslider' );
 					slider.resize();
@@ -414,7 +415,7 @@ sullivan.postSlider = {
 				},
 			} );
 
-			$( window ).bind( 'resize', function() {
+			$( window ).on( 'resize', function() {
 				setTimeout( function(){
 					var slider = $slider.data( 'flexslider' );
 					slider.resize();
@@ -440,7 +441,7 @@ sullivan.scrollShow = {
 				sullivan.scrollShow.detectTrackers();
 			} );
 
-			$( window ).scroll( function () {
+			$( window ).on( 'scroll', function () {
 				$( '.tracker' ).each( function () {
 					if ( sullivan.scrollShow.isScrolledIntoView( this ) === true ) {
 						$( this ).addClass( 'spotted' );
@@ -544,7 +545,7 @@ sullivan.intrinsicRatioEmbeds = {
 
 		resizeVideo( vidSelector );
 
-		$( window ).resize( function() {
+		$( window ).on( 'resize', function() {
 			resizeVideo( vidSelector );
 		} );
 
@@ -564,7 +565,7 @@ sullivan.smoothScroll = {
 		.not( '[href="#"]' )
 		.not( '[href="#0"]' )
 		.not( '.skip-link' )
-		.click( function( event ) {
+		.on( 'click', function( event ) {
 			// On-page links
 			if ( location.pathname.replace( /^\//, '' ) == this.pathname.replace( /^\//, '' ) && location.hostname == this.hostname ) {
 				// Figure out element to scroll to

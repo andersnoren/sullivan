@@ -120,13 +120,15 @@
 
 			<header class="site-header">
 
-				<div class="nav-toggle">
+				<button type="button" class="nav-toggle" aria-expanded="false">
 
-					<div class="bar"></div>
-					<div class="bar"></div>
-					<div class="bar"></div>
+					<span class="bar"></span>
+					<span class="bar"></span>
+					<span class="bar"></span>
 
-				</div>
+					<span class="screen-reader-text"><?php esc_html_e( 'Toggle the mobile menu', 'sullivan' ); ?></span>
+
+				</button>
 
 				<div class="header-inner section-inner">
 

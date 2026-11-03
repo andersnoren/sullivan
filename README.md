@@ -25,4 +25,4 @@ Do you want to support the continued development of Sullivan? You can send me a 
 
 ## Resources
 - [About Sullivan](https://andersnoren.se/teman/sullivan-wordpress-theme/)
-- [Sullivan demo site](https://andersnoren.se/themes/sullivan/)
+- [Sullivan demo site](https://sullivan.andersnoren.se)
