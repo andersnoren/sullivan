@@ -116,6 +116,13 @@ GNU General Public License for more details.
 
 == Changelog ==
 
+Version 2.0.5 (2026-11-09)
+-------------------------
+- Removed leftover @font-face rules from the editor styles that pointed to font files that no longer exist, and could prevent Newsreader from being shown in the editor.
+- Removed the WOFF versions of the Font Awesome icon fonts. All browsers that WordPress supports load the WOFF2 versions, which are smaller, so this makes the theme download smaller without changing anything on the front-end.
+- Removed vendor prefixes that are no longer needed, and replaced the rest with their standard equivalents where available.
+- Fixed select fields showing two dropdown arrows in Firefox.
+
 Version 2.0.4 (2026-11-03)
 -------------------------
 - Made the mobile menu toggle and the sub menu toggles in the mobile menu buttons, so they can be reached and used with a keyboard.
@@ -342,6 +349,9 @@ Version 1.00 (2018-01-20)
 
 
 == Upgrade Notice ==
+
+= 2.0.5 =
+Fixes the select fields in Firefox, and removes broken font rules, unused font files and outdated CSS.
 
 = 2.0.4 =
 Makes the mobile menu keyboard accessible, and fixes the block editor styles in the iframed editor.

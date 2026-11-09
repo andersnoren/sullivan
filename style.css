@@ -2,7 +2,7 @@
 
 	Theme Name: Sullivan
     Text Domain: sullivan
-	Version: 2.0.4
+	Version: 2.0.5
 	Description: Sullivan is a WordPress theme built with WooCommerce powered stores in mind, but it works just as well for regular business websites or blogs. It features a beautiful design with custom styling for all WooCommerce pages and features, Block Editor support, a search field displaying instant results, dropdown modals for both My Account and the basket in the header, full-width slideshows the blog and the store page, a slideshow for posts set to the gallery post format, custom widgets, social menus, and much more. Note: In order to get the slideshow functionality, you also need to install the Sullivan Compatibility Plugin, available on the WordPress.org plugin directory. Demo: https://sullivan.andersnoren.se
 	Tags: two-columns, right-sidebar, custom-menu, custom-logo, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, e-commerce, block-styles, wide-blocks
 	Author: Anders Norén
@@ -144,8 +144,6 @@ body.lock-scroll {
 }
 
 body * {
-        -webkit-box-sizing: border-box; 
-        -moz-box-sizing: border-box; 
 	box-sizing: border-box; 
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
@@ -174,9 +172,7 @@ body a:hover {
 	color: #FFF;
 }
 
-input::-webkit-input-placeholder { color: #767676; }
-input:-ms-input-placeholder { color: #767676; }
-input::-moz-placeholder { color: #767676; }
+input::placeholder { color: #767676; opacity: 1; }
 
 
 /* -------------------------------------------------------------------------------- */
@@ -549,9 +545,7 @@ img {
 	padding: 10px 0 10px 44px;
 }
 
-.header-search input[type="search"]::-webkit-input-placeholder { color: inherit; }
-.header-search input[type="search"]:-ms-input-placeholder { color: inherit; }
-.header-search input[type="search"]::-moz-placeholder { color: inherit; }
+.header-search input[type="search"]::placeholder { color: inherit; }
 
 /* COMPACT RESULTS */
 
@@ -1505,13 +1499,8 @@ img {
 /* Related Posts ----------------------------- */
 
 .related-posts {
-		display: -webkit-box;
-		display: -ms-flexbox;
 	display: flex;
-		-ms-flex-wrap: wrap;
 	flex-wrap: wrap;
-		-webkit-box-pack: justify;
-		-ms-flex-pack: justify;
 	justify-content: space-between;
 	margin-bottom: -20px;
 }
@@ -1541,7 +1530,6 @@ img {
 .related-post .title {
 	font-size: 20px;
 	line-height: 1.155;
-		-ms-word-break: break-word;
 	word-break: break-word;
 }
 
@@ -2241,11 +2229,7 @@ figcaption a {
 /* VANILLA GALLERIES */
 
 .gallery {
-        display: -ms-flex;
-        display: -webkit-box;
-        display: -ms-flexbox;
     display: flex;
-		-ms-flex-wrap: wrap;
 	flex-wrap: wrap;
     padding: 0;
 }
@@ -2360,7 +2344,7 @@ select {
 	font-size: 14px;
 	font-weight: 500;
 	padding: 10px 40px 10px 12px;
-	-webkit-appearance: none;
+	appearance: none;
 	width: 100%;
 }
 
@@ -2382,8 +2366,7 @@ input[type="submit"] {
 	padding: 14px 21px 14px;
 	text-align: center;
 	transition: opacity .15s linear;
-	-moz-appearance: none;
-	-webkit-appearance: none;
+	appearance: none;
 }
 
 .mejs-container button {
@@ -2443,15 +2426,9 @@ input[type="submit"].white {
 }
 
 .select2-container--default .select2-selection--single {
-		-ms-flex-align: center;
-		-webkit-box-align: center;
-		-webkit-align-items: center;
 	align-items: center;
 	border-color: #ddd;
 	border-radius: 2px;
-		display: -ms-flexbox;
-		display: -webkit-box;
-		display: -webkit-flex;
 	display: flex;
 	height: 48px;
 	position: relative;
@@ -3628,8 +3605,7 @@ ul.page-numbers .next { right: 0; }
 	
 	.nav-toggle.active .bar:nth-child(1) {
 		margin-top: -1px;
-			-webkit-transform: rotate( 45deg );
-		transform:             rotate( 45deg );
+		transform: rotate( 45deg );
 	}
 	
 	.nav-toggle.active .bar:nth-child(2) {
@@ -3639,8 +3615,7 @@ ul.page-numbers .next { right: 0; }
 	
 	.nav-toggle.active .bar:nth-child(3) {
 		margin-top: -1px;
-			-webkit-transform: rotate( -45deg );
-		transform:             rotate( -45deg );
+		transform: rotate( -45deg );
 		width: 24px;
 	}
 
@@ -3751,9 +3726,7 @@ ul.page-numbers .next { right: 0; }
 		padding-right: calc( 10vw + 21px );
 	}
 
-	#mobile-search-field::-webkit-input-placeholder { color: inherit; }
-	#mobile-search-field:-ms-input-placeholder { color: inherit; }
-	#mobile-search-field::-moz-placeholder { color: inherit; }
+	#mobile-search-field::placeholder { color: inherit; }
 
 	.mobile-search .compact-search-results {
 		background: #fff;
@@ -4285,8 +4258,6 @@ ul.page-numbers .next { right: 0; }
 
 	.related-post {
 		align-items: center;
-			display: -webkit-box;
-			display: -ms-flexbox;
 		display: flex;
 		margin: 0 0 15px 0;
 		width: 100%;

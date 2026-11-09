@@ -3,34 +3,6 @@
 ---------------------------------------------------------------------------------*/
 
 
-/* Fonts ----------------------------- */
-
-
-@font-face {
-	font-family: Newsreader;
-	src: url( ./assets/fonts/CharisSIL-R.woff );
-}
-
-@font-face {
-	font-family: Newsreader;
-	font-style: italic;
-	src: url( ./assets/fonts/CharisSIL-I.woff );
-}
-
-@font-face {
-	font-family: Newsreader;
-	font-weight: bold;
-	src: url( ./assets/fonts/CharisSIL-B.woff );
-}
-
-@font-face {
-	font-family: Newsreader;
-	font-weight: bold;
-	font-style: italic;
-	src: url( ./assets/fonts/CharisSIL-BI.woff );
-}
-
-
 /* Structure ----------------------------- */
 
 
@@ -44,8 +16,6 @@ body#tinymce.wp-editor {
 }
 
 body#tinymce.wp-editor * { 
-		-webkit-box-sizing: border-box;
-		-moz-box-sizing: border-box;
 	box-sizing: border-box; 
 	-webkit-font-smoothing: antialiased;
 }
@@ -321,8 +291,7 @@ body#tinymce.wp-editor textarea {
 	color: #000;
 	font-size: 0.9em;
 	padding: 14px 16px;
-	-webkit-appearance: none;
-	-moz-appearance: none;
+	appearance: none;
 	width: 100%;
 }
 
@@ -354,7 +323,7 @@ body#tinymce.wp-editor input[type="button"] {
 	line-height: 1;
 	margin: 0;
 	padding: 15px 24px;
-	-webkit-appearance: none;
+	appearance: none;
 }
 
 body#tinymce.wp-editor input[type="submit"] + input[type="reset"],

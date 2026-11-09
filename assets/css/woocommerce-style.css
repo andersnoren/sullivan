@@ -41,7 +41,7 @@
 }
 
 .quantity input[type=number] {
-    -moz-appearance: textfield;
+    appearance: textfield;
     padding-right: 50px;
     text-align: center;
 }
@@ -65,9 +65,6 @@
         right: 1px;
     transition: background-color .1s linear, opacity .1s linear;
         -webkit-user-select: none;
-        -moz-user-select: none;
-        -ms-user-select: none;
-        -o-user-select: none;
     user-select: none;
 }
 
